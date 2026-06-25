@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Youssef ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(to bottom,#ffe6f0,#fff);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+}
+
+.screen{
+display:none;
+padding:20px;
+max-width:700px;
+animation:fade 1s;
+}
+
+.active{
+display:block;
+}
+
+h1{
+color:#ff4d88;
+}
+
+button{
+background:#ff66a3;
+color:white;
+border:none;
+padding:15px 25px;
+font-size:18px;
+border-radius:15px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.cake{
+font-size:120px;
+cursor:pointer;
+}
+
+.candle{
+font-size:50px;
+display:block;
+margin-bottom:-25px;
+}
+
+.gift{
+font-size:120px;
+cursor:pointer;
+}
+
+.bears{
+width:280px;
+border-radius:20px;
+}
+
+.message{
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,.1);
+line-height:1.8;
+color:#444;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.balloon{
+position:absolute;
+font-size:40px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-120vh);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="screen1" class="screen active">
+<h1>Happy Birthday Youssef 🎂</h1>
+<p>Click the candle and make a wish ✨</p>
+
+<div class="candle" onclick="blowCandle()">🕯️</div>
+<div class="cake">🎂</div>
+</div>
+
+<div id="screen2" class="screen">
+<h1>Yay! 🎉</h1>
+<p>Your wish is now on its way 💖</p>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<h2>Click To Open Your Gift</h2>
+</div>
+
+<div id="screen3" class="screen">
+<h1>For You ❤️</h1>
+
+<img class="bears"
+src="https://media.tenor.com/4mYtwO2kJX8AAAAC/bear-hug.gif">
+
+<br>
+
+<button onclick="openLetter()">
+Open My Letter ❤️
+</button>
+</div>
+
+<div id="screen4" class="screen">
+<h1>💌 A Letter For You 💌</h1>
+
+<div class="message">
+
+Happy Birthday, my love! 💖<br><br>
+
+If you're reading this, then first of all… Happy Birthday, Youssef! 🎂<br><br>
+
+I hope today brings you nothing but happiness, peace, and everything beautiful.<br><br>
+
+Congratulations… you’ve survived another year proud of you honestly and this is actually the first birthday I get to celebrate with you, so that makes it even more special for me.<br><br>
+
+I just want to thank you for everything you’ve done for me — for your support, your reassurance, and the love you give me even in the smallest moments.<br><br>
+
+You make things feel easier just by being there.<br><br>
+
+And I also want to say sorry… for my shortcomings, and for any time I may have said or done something that hurt you. You matter to me more than my pride ever will.<br><br>
+
+Anyways… Happy Birthday again, my love 💖<br><br>
+
+I hope you enjoy your day to the fullest. You deserve it all and more.<br><br>
+
+Love,<br>
+Pepsi ❤️
+
+</div>
+</div>
+
+<script>
+
+function show(id){
+document.querySelectorAll('.screen').forEach(x=>{
+x.classList.remove('active');
+});
+document.getElementById(id).classList.add('active');
+}
+
+function blowCandle(){
+
+for(let i=0;i<20;i++){
+
+let b=document.createElement("div");
+b.className="balloon";
+b.innerHTML=["🎈","🎉","💖"][Math.floor(Math.random()*3)];
+
+b.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(b);
+}
+
+show("screen2");
+}
+
+function openGift(){
+show("screen3");
+}
+
+function openLetter(){
+show("screen4");
+}
+
+</script>
+
+</body>
+</html>
